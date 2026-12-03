@@ -948,8 +948,8 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
   const statusEl=document.getElementById('mssd-ianseo-status');
   const MYT='Asia/Kuala_Lumpur';
   const monthMap={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
-  const cacheKey='mssd-ianseo-malaysia-events-v1';
-  const allEventsUrl='https://www.ianseo.net/TourList.php?countryid=MAS&timeType=local';
+  const cacheKey='mssd-ianseo-malaysia-events-current-year-v2';
+  const allEventsUrl=()=> 'https://www.ianseo.net/TourList.php?Year='+todayParts().year+'&comptime=&countryid=MAS&timeType=local';
   let lastFetch=0, busy=false;
   function todayParts(){
     const p=new Intl.DateTimeFormat('en-CA',{timeZone:MYT,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -1017,21 +1017,21 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
     const events=[];
     for(const line of (markdown||'').split(/\r?\n/)){
       if(!line.includes('|')||!/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i.test(line))continue;
-      const cols=line.split('|').map(x=>x.trim()).filter((x,i,a)=>!(i===0&&x==='')&&!(i===a.length-1&&x===''));
+      const cols=line.split('|').map(x=>x.trim());
       const dateIndex=cols.findIndex(x=>/(\d{1,2}).*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.test(x));
       if(dateIndex<0)continue;
       const dateText=cols[dateIndex].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');
       const range=parseDateRange(dateText,year);if(!range)continue;
-      const country=cols.find(x=>/Malaysia/i.test(x));if(!country)continue;
-      const codeMatch=(line.match(/\]\(https?:\/\/www\.ianseo\.net\/Details\.php\?toId=\d+\)/i)||[])[0];
-      let url='';
-      const urlMatch=line.match(/https?:\/\/www\.ianseo\.net\/Details\.php\?toId=\d+/i);if(urlMatch)url=urlMatch[0];
-      if(!url){const idMatch=line.match(/toId=(\d+)/i);if(idMatch)url='https://www.ianseo.net/Details.php?toId='+idMatch[1];}
-      if(!url)continue;
+      const countryIndex=cols.findIndex(x=>/Malaysia/i.test(x));if(countryIndex<0)continue;
+      const rawUrl=line.match(/(?:https?:\/\/www\.ianseo\.net\/)?Details\.php\?toId=\d+/i);
+      if(!rawUrl)continue;
+      const url=rawUrl[0].startsWith('http')?rawUrl[0]:'https://www.ianseo.net/'+rawUrl[0].replace(/^\//,'');
       const clean=x=>x.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();
-      const name=clean(cols[1]||cols[0]||'Kejohanan Memanah');
-      const location=clean(cols[dateIndex-1]||'Malaysia');
-      const organizer=clean(cols[dateIndex-3]||'');
+      const before=cols.slice(0,dateIndex).map(clean).filter(Boolean);
+      const isCode=x=>/^[A-Za-z0-9_-]{2,18}$/.test(x)&&! /\s/.test(x);
+      const name=before.find(x=>!isCode(x)&&!/^Image:\s*Malaysia$/i.test(x))||'Kejohanan Memanah';
+      const organizer=countryIndex>0?clean(cols[countryIndex-1]||''):'';
+      const location=clean(cols.slice(countryIndex+1,dateIndex).find(Boolean)||'Malaysia');
       events.push({name,location,organizer,dateText,start:range.start.toISOString(),end:range.end.toISOString(),url,year});
     }
     return events;
@@ -1092,7 +1092,7 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
       const locText=document.createElement('span');locText.textContent=event.location||'Malaysia';loc.appendChild(locText);
       content.append(a,date,loc);li.append(target,content);list.appendChild(li);
     });
-    if(events.length>4){const more=document.createElement('a');more.className='mssd-ianseo-more';more.href=allEventsUrl;more.target='_blank';more.rel='noopener';more.textContent='Lihat Semua di Ianseo ↗';card.appendChild(more);}else{const old=card.querySelector('.mssd-ianseo-more');if(old)old.remove();}
+    if(events.length>4){const more=document.createElement('a');more.className='mssd-ianseo-more';more.href=allEventsUrl();more.target='_blank';more.rel='noopener';more.textContent='Lihat Semua di Ianseo ↗';card.appendChild(more);}else{const old=card.querySelector('.mssd-ianseo-more');if(old)old.remove();}
   }
   function display(events,fromCache){
     const today=todayParts(),groups={live:[],upcoming:[],completed:[]};
@@ -1107,12 +1107,12 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
     if(busy||(!force&&Date.now()-lastFetch<30*60*1000))return;busy=true;
     if(statusEl)statusEl.textContent='Menyambung ke IANSEO (maksimum 24 saat)…';
     try{
-      const today=todayParts(),years=[today.year-1,today.year,today.year+1];
-      const results=await Promise.allSettled(years.map(fetchYear));
+      const today=todayParts(),year=today.year;
+      const results=await Promise.allSettled([fetchYear(year)]);
       const chunks=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
       const seen=new Set(),events=[];
-      chunks.flat().forEach(e=>{const key=e.url;if(!seen.has(key)){seen.add(key);events.push(e);}});
-      if(!events.length){const firstFailure=results.find(r=>r.status==='rejected');throw (firstFailure?.reason||new Error('Tiada rekod kejohanan dapat dibaca daripada Ianseo'));}
+      chunks.flat().filter(e=>Number(e.year)===year).forEach(e=>{const key=e.url;if(!seen.has(key)){seen.add(key);events.push(e);}});
+      if(!events.length){const firstFailure=results.find(r=>r.status==='rejected');throw (firstFailure?.reason||new Error('Tiada rekod kejohanan Malaysia bagi tahun '+year+' dapat dibaca daripada IANSEO'));}
       try{localStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),events}));}catch(storageError){}
       lastFetch=Date.now();display(events,false);
     }catch(err){
