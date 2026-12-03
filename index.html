@@ -449,7 +449,7 @@ body.portal-home-mode .mssd-home-ianseo{display:block}
 .mssd-ianseo-heading h2{font-size:clamp(19px,2vw,25px);line-height:1.15;margin:0;font-weight:900;letter-spacing:-.035em;color:#10233c}
 .mssd-ianseo-heading .mssd-ianseo-source{font-size:10px;font-weight:900;letter-spacing:.06em;color:#fff;background:#1559a6;border-radius:999px;padding:6px 10px}
 .mssd-ianseo-heading p{margin:0;color:#617087;font-size:12px;line-height:1.5}
-.mssd-ianseo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mssd-ianseo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:100%}
 .mssd-ianseo-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--mssd-event-line);border-radius:13px;background:var(--mssd-event-bg);box-shadow:0 5px 16px rgba(12,30,55,.06)}
 .mssd-ianseo-card.live{--mssd-event:#c82127;--mssd-event-line:#f1b5b8;--mssd-event-bg:#fffafa}
 .mssd-ianseo-card.upcoming{--mssd-event:#1559a6;--mssd-event-line:#b8d1f4;--mssd-event-bg:#f8fbff}
@@ -470,8 +470,11 @@ body.portal-home-mode .mssd-home-ianseo{display:block}
 .mssd-ianseo-status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 2px 0;color:#748195;font-size:10px;line-height:1.4}
 .mssd-ianseo-status a{color:#1559a6;font-weight:800;text-decoration:none}
 body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relative;z-index:2}
-@media(max-width:900px){.mssd-ianseo-grid{grid-template-columns:1fr;gap:12px}.mssd-ianseo-card-head{font-size:15px}.mssd-home-ianseo{margin:-28px 20px 20px;padding:17px 14px}.mssd-ianseo-heading{gap:9px}.mssd-ianseo-heading p{flex-basis:100%;padding-left:47px}}
+@media(max-width:900px){.mssd-ianseo-grid{grid-template-columns:minmax(0,1fr);gap:12px}.mssd-ianseo-card-head{font-size:15px}.mssd-home-ianseo{margin:-28px 20px 20px;padding:17px 14px}.mssd-ianseo-heading{gap:9px}.mssd-ianseo-heading p{flex-basis:100%;padding-left:47px}}
 @media(max-width:520px){.mssd-home-ianseo{margin:-22px 12px 18px;padding:14px 10px;border-radius:13px}.mssd-ianseo-heading h2{font-size:19px}.mssd-ianseo-heading .mssd-ianseo-bell{width:32px;height:32px;font-size:18px}.mssd-ianseo-heading .mssd-ianseo-source{font-size:9px;padding:5px 8px}.mssd-ianseo-card-head{padding:11px 12px}.mssd-ianseo-item{grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px 3px}.mssd-ianseo-target{width:32px;height:32px;font-size:18px}.mssd-ianseo-item a{font-size:12px}}
+
+.mssd-home-ianseo .mssd-ianseo-card.upcoming{max-width:100%}
+.mssd-home-ianseo .mssd-ianseo-list{padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -500,16 +503,13 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 <div class="prayer-source">Sumber: <a href="https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&amp;zone=PHG02&amp;period=today" rel="noopener" target="_blank">e-Solat JAKIM ↗</a><span id="mssd-prayer-updated"></span></div>
 </div>
 </div><h1>Precision.<br/>Performance.<br/><span style="color:var(--gold)">Pride.</span></h1><p>Portal rasmi pembangunan dan pertandingan memanah sekolah daerah Kuantan. Satu platform untuk kejohanan, pencapaian atlet dan kecemerlangan pasukan.</p><div class="actions"><a class="btn primary" href="#kejohanan">Terokai Kejohanan ↗</a><a class="btn secondary" href="#kedudukan">Lihat Kedudukan</a></div><div class="hero-foot"><div class="hero-category-summary"><strong>U11 · U14 · U17</strong>Kategori pembangunan<strong class="official-category-summary">U12 · U15 · U18</strong>Kategori MSSP / MSSM</div><div><strong>KUANTAN</strong>Pahang, Malaysia</div><div><strong>ARCHERY</strong>School sports excellence</div></div></section>
-<section class="mssd-home-ianseo" id="mssd-home-ianseo" aria-label="Makluman kejohanan memanah Malaysia">
-  <div class="mssd-ianseo-heading"><span class="mssd-ianseo-bell" aria-hidden="true">📣</span><h2>Makluman Kejohanan</h2><span class="mssd-ianseo-source">IANSEO</span><p>Senarai kejohanan memanah di Malaysia · sumber Ianseo</p></div>
+<section class="mssd-home-ianseo" id="mssd-home-ianseo" aria-label="Kejohanan akan berlangsung daripada IANSEO">
+  <div class="mssd-ianseo-heading"><span class="mssd-ianseo-bell" aria-hidden="true">📣</span><h2>Kejohanan Akan Berlangsung</h2><span class="mssd-ianseo-source">IANSEO</span><p>Senarai kejohanan akan datang di Malaysia · sumber IANSEO</p></div>
   <div class="mssd-ianseo-grid">
-    <article class="mssd-ianseo-card live" data-event-group="live"><div class="mssd-ianseo-card-head"><span class="mssd-event-icon" aria-hidden="true">◉</span>Kejohanan Sedang Berlangsung</div><ul class="mssd-ianseo-list"><li class="mssd-ianseo-empty">Memuatkan maklumat Ianseo…</li></ul></article>
-    <article class="mssd-ianseo-card upcoming" data-event-group="upcoming"><div class="mssd-ianseo-card-head"><span class="mssd-event-icon" aria-hidden="true">▦</span>Kejohanan Akan Berlangsung</div><ul class="mssd-ianseo-list"><li class="mssd-ianseo-empty">Memuatkan maklumat Ianseo…</li></ul></article>
-    <article class="mssd-ianseo-card completed" data-event-group="completed"><div class="mssd-ianseo-card-head"><span class="mssd-event-icon" aria-hidden="true">✓</span>Kejohanan Telah Berlangsung</div><ul class="mssd-ianseo-list"><li class="mssd-ianseo-empty">Memuatkan maklumat Ianseo…</li></ul></article>
+    <article class="mssd-ianseo-card upcoming" data-event-group="upcoming"><div class="mssd-ianseo-card-head"><span class="mssd-event-icon" aria-hidden="true">▦</span>Kejohanan Akan Berlangsung</div><ul class="mssd-ianseo-list"><li class="mssd-ianseo-empty">Memuatkan maklumat IANSEO…</li></ul></article>
   </div>
-  <div class="mssd-ianseo-status"><span id="mssd-ianseo-status" aria-live="polite">Menghubungkan ke senarai Ianseo Malaysia…</span><a href="https://www.ianseo.net/TourList.php?countryid=MAS&amp;timeType=local" target="_blank" rel="noopener">Buka senarai rasmi Ianseo ↗</a></div>
+  <div class="mssd-ianseo-status"><span id="mssd-ianseo-status" aria-live="polite">Menyemak senarai kejohanan IANSEO…</span><a href="https://www.ianseo.net/TourList.php?countryid=MAS&amp;timeType=local" target="_blank" rel="noopener">Buka senarai rasmi IANSEO ↗</a></div>
 </section>
-
 <div class="stats"><div class="stat"><b>14–16 APR</b><span>Tarikh kejohanan</span></div><div class="stat"><b>60</b><span>Sekolah bertanding</span></div><div class="stat"><b>187</b><span>Jumlah penyertaan IANSEO</span></div><div class="stat"><b>6</b><span>Kategori Recurve · U12 / U15 / U18 Lelaki &amp; Perempuan</span></div><div class="stat"><b>SSMP</b><span>Sekolah Sukan Malaysia Pahang · Kuantan</span></div></div><div class="section" style="padding-top:20px;padding-bottom:8px"><p style="text-align:center;margin:0"><a class="link" href="https://www.ianseo.net/Details.php?toId=27570" rel="noopener" target="_blank">Lihat maklumat &amp; keputusan rasmi di IANSEO ↗</a></p></div>
 <section class="section" id="kejohanan"><div class="section-head"><div><div class="eyebrow">Competition hub</div><h2>Kejohanan &amp; acara</h2></div><p>Maklumat pertandingan, jadual, pekeliling dan keputusan rasmi dalam satu paparan yang mudah diakses.</p></div><div class="cards"><article class="card"><div class="card-img"><img alt="Kontinjen Memanah Kuantan ke MSSP 2026" loading="lazy" src="mssp-2026-team-2026.jpg"/><span>01 / Championship</span></div><div class="card-body"><h3>Kejohanan Memanah MSSP 2026</h3><p>Maklumat surat rasmi PPD, perjalanan kontinjen, pengurusan, pegawai teknikal, guru pengiring dan senarai 24 atlet Kuantan.</p><div class="meta"><span>PERINGKAT NEGERI · B12 / B15 / B18</span><a class="link" href="#mssp-2026">Lihat maklumat kontinjen ↗</a></div></div></article><article class="card mssd-2026-card"><div class="card-img"><img alt="Poster Kejohanan Memanah MSSD Kuantan 2026" loading="lazy" src="poster-kejohanan-mssd-kuantan-2026.jpeg"/><span>02 / Championship</span></div><div class="card-body"><h3>Kejohanan Memanah MSSD Kuantan 2026</h3><p>Maklumat kejohanan daerah, kategori pertandingan, jadual dan keputusan rasmi.</p><div class="meta"><span>ACARA DAERAH</span><a class="link" href="#mssd-kuantan-2026">Lihat maklumat ↗</a></div></div></article><article class="card development-championship-card">
 <div class="card-img"><img alt="Kejohanan Memanah Pembangunan MSSP 2026" loading="lazy" src="mssp-2026-development-championship.webp"/><span>03 / Development Championship</span></div>
@@ -941,15 +941,15 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
   showPage(pageIds.includes(initial)?initial:'home',false);
 })();
 </script>
-<script id="mssd-home-ianseo-notices-js">
+</main><script id="mssd-home-ianseo-notices-js">
 (function(){
   const root=document.getElementById('mssd-home-ianseo');
   if(!root) return;
   const statusEl=document.getElementById('mssd-ianseo-status');
   const MYT='Asia/Kuala_Lumpur';
   const monthMap={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
-  const cacheKey='mssd-ianseo-malaysia-events-v1';
-  const allEventsUrl='https://www.ianseo.net/TourList.php?countryid=MAS&timeType=local';
+  const cacheKey='mssd-ianseo-malaysia-events-current-year-v3';
+  const allEventsUrl=()=> 'https://www.ianseo.net/TourList.php?Year='+todayParts().year+'&comptime=&countryid=MAS&timeType=local';
   let lastFetch=0, busy=false;
   function todayParts(){
     const p=new Intl.DateTimeFormat('en-CA',{timeZone:MYT,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -971,67 +971,68 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
     return {start,end};
   }
   function cleanText(el){return (el?.textContent||'').replace(/\s+/g,' ').trim();}
+  function isDateCell(text){return /\b\d{1,2}\s*(?:[-–]\s*\d{1,2}\s*)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i.test(text||'');}
+  function cleanCellText(text){return (text||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();}
   function parseIanseoHtml(html,year){
     const doc=new DOMParser().parseFromString(html,'text/html'),events=[];
     const rows=Array.from(doc.querySelectorAll('tr'));
     rows.forEach(row=>{
-      const link=row.querySelector('a[href*="Details.php?toId=" i]');
+      const link=Array.from(row.querySelectorAll('a[href]')).find(a=>/Details\.php\?toId=|Tournament\.php\?toId=|TourData\/\d+\/\d+\//i.test(a.getAttribute('href')||''));
       if(!link)return;
       const cells=Array.from(row.querySelectorAll('td'));
       const cellText=cells.map(cleanText);
-      const dateIndex=cellText.findIndex(t=>/(\d{1,2}).*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.test(t));
+      const dateIndex=cellText.findIndex(isDateCell);
       if(dateIndex<0)return;
-      const dateText=cellText[dateIndex];
-      const range=parseDateRange(dateText,year);if(!range)return;
+      const range=parseDateRange(cellText[dateIndex],year);if(!range)return;
       const countryIndex=cells.findIndex(c=>c.querySelector('img[alt*="Malaysia" i]')||/\bMalaysia\b/i.test(cleanText(c)));
-      if(countryIndex<0&&!/Malaysia/i.test(row.textContent))return;
+      // The upstream URL is already filtered with countryid=MAS. Some IANSEO layouts omit the country column.
       const linkIndex=cells.findIndex(c=>c.contains(link));
-      const isCode=x=>!x||/^[A-Za-z0-9_-]{2,18}$/.test(x)||/^(Malaysia|MAS)$/i.test(x)||/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.test(x);
+      const isCode=x=>!x||/^[A-Za-z0-9_-]{2,18}$/.test(x)||/^(Malaysia|MAS)$/i.test(x)||/^Image:/i.test(x)||/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/i.test(x);
       let name=cleanText(link);
       if(isCode(name)){
         name='';
-        for(let i=Math.max(0,linkIndex+1);i<Math.min(dateIndex,countryIndex<0?dateIndex:countryIndex);i++){
-          if(!isCode(cellText[i])){name=cellText[i];break;}
-        }
+        const stop=countryIndex>=0?countryIndex:dateIndex;
+        for(let i=0;i<stop;i++)if(!isCode(cellText[i])&&i!==dateIndex){name=cellText[i];break;}
       }
-      if(isCode(name)){
-        for(let i=0;i<Math.min(dateIndex,countryIndex<0?dateIndex:countryIndex);i++){
-          if(!isCode(cellText[i])){name=cellText[i];break;}
-        }
-      }
-      const organizerIndex=countryIndex>0?countryIndex-1:Math.max(0,dateIndex-3);
-      const organizer=cellText[organizerIndex]||'';
+      if(!name||isCode(name))return;
       let location='Malaysia';
-      for(let i=countryIndex+1;i<dateIndex;i++)if(cellText[i]){location=cellText[i];break;}
-      if(location==='Malaysia'){
-        for(let i=dateIndex-1;i>=0;i--)if(cellText[i]&&!/Malaysia/i.test(cellText[i])&&i!==organizerIndex){location=cellText[i];break;}
+      if(countryIndex>=0){
+        for(let i=countryIndex+1;i<dateIndex;i++)if(cellText[i]&&!isCode(cellText[i])){location=cellText[i];break;}
+      }else{
+        // In layouts without a country column, the location is commonly the cell immediately before the date.
+        for(let i=dateIndex-1;i>=0;i--){if(i===linkIndex||!cellText[i]||isCode(cellText[i])||cellText[i]===name)continue;location=cellText[i];break;}
       }
-      const href=new URL(link.getAttribute('href'), 'https://www.ianseo.net/').href;
+      const organizerIndex=countryIndex>0?countryIndex-1:Math.max(0,dateIndex-2);
+      const organizer=cellText[organizerIndex]||'';
+      let href=new URL(link.getAttribute('href'), 'https://www.ianseo.net/').href;
       if(!href.startsWith('https://www.ianseo.net/'))return;
-      if(!name)name='Kejohanan Memanah';
-      events.push({name,location,organizer,dateText,start:range.start.toISOString(),end:range.end.toISOString(),url:href,year});
+      events.push({name,location,organizer,dateText:cellText[dateIndex],start:range.start.toISOString(),end:range.end.toISOString(),url:href,year});
     });
     return events;
   }
   function parseIanseoMarkdown(markdown,year){
     const events=[];
+    const clean=x=>x.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\*\*/g,'').trim();
     for(const line of (markdown||'').split(/\r?\n/)){
-      if(!line.includes('|')||!/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i.test(line))continue;
-      const cols=line.split('|').map(x=>x.trim()).filter((x,i,a)=>!(i===0&&x==='')&&!(i===a.length-1&&x===''));
-      const dateIndex=cols.findIndex(x=>/(\d{1,2}).*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.test(x));
+      if(!line.includes('|')||!isDateCell(line))continue;
+      const cols=line.split('|').map(x=>x.trim());
+      const dateIndex=cols.findIndex(x=>isDateCell(clean(x)));
       if(dateIndex<0)continue;
-      const dateText=cols[dateIndex].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');
+      const dateText=clean(cols[dateIndex]);
       const range=parseDateRange(dateText,year);if(!range)continue;
-      const country=cols.find(x=>/Malaysia/i.test(x));if(!country)continue;
-      const codeMatch=(line.match(/\]\(https?:\/\/www\.ianseo\.net\/Details\.php\?toId=\d+\)/i)||[])[0];
-      let url='';
-      const urlMatch=line.match(/https?:\/\/www\.ianseo\.net\/Details\.php\?toId=\d+/i);if(urlMatch)url=urlMatch[0];
-      if(!url){const idMatch=line.match(/toId=(\d+)/i);if(idMatch)url='https://www.ianseo.net/Details.php?toId='+idMatch[1];}
-      if(!url)continue;
-      const clean=x=>x.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();
-      const name=clean(cols[1]||cols[0]||'Kejohanan Memanah');
-      const location=clean(cols[dateIndex-1]||'Malaysia');
-      const organizer=clean(cols[dateIndex-3]||'');
+      const rawUrl=line.match(/(?:https?:\/\/www\.ianseo\.net\/)?(?:Details|Tournament)\.php\?toId=\d+|(?:https?:\/\/www\.ianseo\.net)?\/?TourData\/\d+\/\d+\//i);
+      if(!rawUrl)continue;
+      const raw=rawUrl[0];
+      const url=raw.startsWith('http')?raw:'https://www.ianseo.net/'+raw.replace(/^\//,'');
+      const countryIndex=cols.findIndex(x=>/Malaysia/i.test(clean(x)));
+      const before=cols.slice(0,dateIndex).map(clean).filter(Boolean);
+      const isCode=x=>/^[A-Za-z0-9_-]{2,18}$/.test(x)&&! /\s/.test(x);
+      const name=before.find(x=>!isCode(x)&&!/^Image:\s*Malaysia$/i.test(x)&&!/^Competition$/i.test(x));
+      if(!name)continue;
+      let location='Malaysia';
+      if(countryIndex>=0)location=clean(cols.slice(countryIndex+1,dateIndex).find(Boolean)||'Malaysia');
+      else location=clean(cols[dateIndex-1]||'Malaysia');
+      const organizer=countryIndex>0?clean(cols[countryIndex-1]||''):'';
       events.push({name,location,organizer,dateText,start:range.start.toISOString(),end:range.end.toISOString(),url,year});
     }
     return events;
@@ -1054,7 +1055,7 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
         if(!lower.includes('ianseo')&&!lower.includes('details.php?toid='))throw new Error('Respons bukan senarai Ianseo');
         const parsed=attempt.kind==='markdown'?parseIanseoMarkdown(body,year):parseIanseoHtml(body,year);
         if(parsed.length)return parsed;
-        lastError=new Error('Data Ianseo diterima tetapi rekod Malaysia tidak dapat dibaca ('+year+')');
+        lastError=new Error('Halaman IANSEO '+year+' diterima tetapi format rekod kejohanan belum dapat dikenal pasti.');
       }catch(e){lastError=e;}
       finally{clearTimeout(timer);}
     }
@@ -1092,7 +1093,7 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
       const locText=document.createElement('span');locText.textContent=event.location||'Malaysia';loc.appendChild(locText);
       content.append(a,date,loc);li.append(target,content);list.appendChild(li);
     });
-    if(events.length>4){const more=document.createElement('a');more.className='mssd-ianseo-more';more.href=allEventsUrl;more.target='_blank';more.rel='noopener';more.textContent='Lihat Semua di Ianseo ↗';card.appendChild(more);}else{const old=card.querySelector('.mssd-ianseo-more');if(old)old.remove();}
+    if(events.length>4){const more=document.createElement('a');more.className='mssd-ianseo-more';more.href=allEventsUrl();more.target='_blank';more.rel='noopener';more.textContent='Lihat Semua di Ianseo ↗';card.appendChild(more);}else{const old=card.querySelector('.mssd-ianseo-more');if(old)old.remove();}
   }
   function display(events,fromCache){
     const today=todayParts(),groups={live:[],upcoming:[],completed:[]};
@@ -1105,14 +1106,14 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
   }
   async function refresh(force){
     if(busy||(!force&&Date.now()-lastFetch<30*60*1000))return;busy=true;
-    if(statusEl)statusEl.textContent='Menyambung ke IANSEO (maksimum 24 saat)…';
+    if(statusEl)statusEl.textContent='Menyemak senarai kejohanan Malaysia tahun '+todayParts().year+' di IANSEO…';
     try{
-      const today=todayParts(),years=[today.year-1,today.year,today.year+1];
-      const results=await Promise.allSettled(years.map(fetchYear));
+      const today=todayParts(),year=today.year;
+      const results=await Promise.allSettled([fetchYear(year)]);
       const chunks=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
       const seen=new Set(),events=[];
-      chunks.flat().forEach(e=>{const key=e.url;if(!seen.has(key)){seen.add(key);events.push(e);}});
-      if(!events.length){const firstFailure=results.find(r=>r.status==='rejected');throw (firstFailure?.reason||new Error('Tiada rekod kejohanan dapat dibaca daripada Ianseo'));}
+      chunks.flat().filter(e=>Number(e.year)===year).forEach(e=>{const key=e.url;if(!seen.has(key)){seen.add(key);events.push(e);}});
+      if(!events.length){const firstFailure=results.find(r=>r.status==='rejected');throw (firstFailure?.reason||new Error('Tiada rekod kejohanan Malaysia bagi tahun '+year+' dapat dibaca daripada IANSEO'));}
       try{localStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),events}));}catch(storageError){}
       lastFetch=Date.now();display(events,false);
     }catch(err){
@@ -1134,4 +1135,4 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastFetch>30*60*1000)refresh(true);});
 })();
 </script>
-</main></body></html>
+</body></html>

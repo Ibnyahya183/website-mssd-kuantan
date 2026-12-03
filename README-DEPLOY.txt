@@ -1,25 +1,20 @@
-WEBSITE MSSD KUANTAN — CLOUDFLARE WORKER PROJECT (SERVER-SIDE IANSEO)
+WEBSITE MSSD KUANTAN — IANSEO MALAYSIA CURRENT-YEAR EVENTS
 
-This is a complete Cloudflare Workers project, not a static-assets-only upload.
+Cloudflare Worker + Static Assets project. The homepage displays one IANSEO panel only: Kejohanan Akan Berlangsung. Events are read from the current-year Malaysia-filtered IANSEO list and sorted by start date.
 
-Project structure:
-- src/index.js : Worker API handler
-- public/      : existing website files and assets
-- wrangler.toml: Cloudflare Worker + Static Assets configuration
+The homepage requests Malaysia tournament records for the current Malaysia-local calendar year only. It does not request or mix previous-year or next-year records. Events are classified by their start/end dates. The current-year value rolls over automatically when the calendar year changes. The IANSEO refresh cache is versioned (v3) so old parser/cache data is not reused. The parser supports the current IANSEO table and its text/Markdown fallback, including rows where the country column is omitted because the upstream query is already filtered to Malaysia. The Worker determines the year using Asia/Kuala_Lumpur.
 
-What it does:
-- Serves the existing MSSD website from public/ through the ASSETS binding.
-- Handles GET/HEAD /api/ianseo?year=YYYY in the Worker itself.
-- Fetches the official IANSEO Malaysia list (countryid=MAS) server-side.
-- Caches a fresh response for 15 minutes and keeps a stale fallback for up to 24 hours.
-- The homepage's three notice cards continue to show up to four events per category.
+Deploy with Wrangler from the project root:
+  npm install
+  npx wrangler deploy
 
-IMPORTANT DEPLOYMENT NOTE
-Do NOT use Cloudflare's “Upload static files” screen. That screen only deploys HTML/CSS/JS assets and will not activate src/index.js.
-This project must be deployed as a Worker with Static Assets using Wrangler (npx wrangler deploy) or a Cloudflare Git-connected build that runs that deploy command. The existing Worker name is retained so the deploy updates mssd-memanah-kuantan rather than creating a differently named site.
+Or connect this repository to Cloudflare Workers Builds and use:
+  npx wrangler deploy
 
-After a successful deployment, test this endpoint on the existing site:
-https://mssd-memanah-kuantan.sayedbenyahya.workers.dev/api/ianseo?year=2026
-A successful result is HTML from IANSEO and includes the response header X-MSSD-Ianseo-Source: ianseo.net. If IANSEO blocks or changes its page, the endpoint returns a clear JSON error; the homepage will show its failure message rather than remaining stuck on loading.
+Do not use Cloudflare's direct static-asset uploader for this Worker project. Keep .assetsignore in the repository root so node_modules, .git and .wrangler are excluded from static assets.
 
-The project has not been deployed to the user's Cloudflare account from this workspace.
+The Worker serves static files from ./public and the server-side IANSEO proxy at /api/ianseo.
+To test the current-year source endpoint after deployment, open:
+  https://mssd-memanah-kuantan.sayedbenyahya.workers.dev/api/ianseo?year=2026
+
+Replace 2026 with the current calendar year when testing in a later year. A successful response is IANSEO HTML; a JSON error means the Worker is live but IANSEO upstream was blocked or unavailable at that time.

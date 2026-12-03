@@ -20,15 +20,15 @@ async function handleIanseo(request, ctx, url) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
   }
-  const nowYear = new Date().getUTCFullYear();
+  const nowYear = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur', year: 'numeric' }).format(new Date()));
   const year = Number.parseInt(url.searchParams.get("year") || String(nowYear), 10);
   if (!Number.isInteger(year) || year < nowYear - 1 || year > nowYear + 1) {
     return json({ ok: false, error: "Invalid year", year }, 400);
   }
 
   const cache = caches.default;
-  const freshKey = new Request(new URL(`/__mssd_ianseo_fresh?year=${year}`, url.origin), { method: "GET" });
-  const staleKey = new Request(new URL(`/__mssd_ianseo_stale?year=${year}`, url.origin), { method: "GET" });
+  const freshKey = new Request(new URL(`/__mssd_ianseo_fresh_v3?year=${year}`, url.origin), { method: "GET" });
+  const staleKey = new Request(new URL(`/__mssd_ianseo_stale_v3?year=${year}`, url.origin), { method: "GET" });
   try {
     const fresh = await cache.match(freshKey);
     if (fresh) return withCacheHeader(fresh, request.method, "HIT");
@@ -36,18 +36,27 @@ async function handleIanseo(request, ctx, url) {
 
   const upstreamUrl = `${IANSEO_BASE}?Year=${year}&comptime=&countryid=MAS&timeType=local`;
   try {
-    const upstream = await fetch(upstreamUrl, {
-      method: "GET",
-      redirect: "follow",
-      headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; MSSD-Kuantan-Archery-Portal/1.0; public tournament list)",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "ms-MY,ms;q=0.9,en;q=0.8",
-        "Referer": "https://www.ianseo.net/TourList.php?countryid=MAS&timeType=local"
-      }
-    });
-    if (!upstream.ok) throw new Error(`IANSEO HTTP ${upstream.status}`);
-    const body = await upstream.text();
+    // Limit the upstream wait so the homepage cannot hang indefinitely.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    let upstream, body;
+    try {
+      upstream = await fetch(upstreamUrl, {
+        method: "GET",
+        redirect: "follow",
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "Mozilla/5.0 (compatible; MSSD-Kuantan-Archery-Portal/1.1; public tournament list)",
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "ms-MY,ms;q=0.9,en;q=0.8",
+          "Referer": "https://www.ianseo.net/TourList.php?countryid=MAS&timeType=local"
+        }
+      });
+      if (!upstream.ok) throw new Error(`IANSEO HTTP ${upstream.status}`);
+      body = await upstream.text();
+    } finally {
+      clearTimeout(timer);
+    }
     const validPage = body.length > 300 && /<html|<table|<tbody/i.test(body) && /ianseo|tournament|kejuaraan/i.test(body);
     if (!validPage) throw new Error("IANSEO returned an unexpected page (possibly blocked or changed)");
 
