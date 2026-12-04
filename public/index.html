@@ -948,7 +948,7 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
   const statusEl=document.getElementById('mssd-ianseo-status');
   const MYT='Asia/Kuala_Lumpur';
   const monthMap={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
-  const cacheKey='mssd-ianseo-malaysia-events-current-year-v4';
+  const cacheKey='mssd-ianseo-malaysia-events-current-year-v5';
   const allEventsUrl=()=> 'https://www.ianseo.net/TourList.php?Year='+todayParts().year+'&comptime=&countryid=MAS&timeType=local';
   let lastFetch=0, busy=false;
   function todayParts(){
@@ -1044,7 +1044,9 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
       {url:'/api/ianseo?year='+year,kind:'html',timeout:14000},
       {url:'https://r.jina.ai/http://www.ianseo.net/TourList.php?Year='+year+'&comptime=&countryid=MAS&timeType=local',kind:'markdown',timeout:10000}
     ];
-    let lastError=null;
+    let lastError=null,bestEvents=[];
+    // Jangan berhenti pada respons pertama yang hanya mengandungi sebahagian rekod.
+    // Baca kedua-dua saluran IANSEO dan pilih hasil dengan rekod paling banyak.
     for(const attempt of attempts){
       const controller=new AbortController();
       const timer=setTimeout(()=>controller.abort(),attempt.timeout);
@@ -1056,11 +1058,12 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
         const lower=body.toLowerCase();
         if(!lower.includes('ianseo')&&!lower.includes('details.php?toid='))throw new Error('Respons bukan senarai Ianseo');
         const parsed=attempt.kind==='markdown'?parseIanseoMarkdown(body,year):parseIanseoHtml(body,year);
-        if(parsed.length)return parsed;
-        lastError=new Error('Halaman IANSEO '+year+' diterima tetapi format rekod kejohanan belum dapat dikenal pasti.');
+        if(parsed.length>bestEvents.length)bestEvents=parsed;
+        if(!parsed.length)lastError=new Error('Halaman IANSEO '+year+' diterima tetapi format rekod kejohanan belum dapat dikenal pasti.');
       }catch(e){lastError=e;}
       finally{clearTimeout(timer);}
     }
+    if(bestEvents.length)return bestEvents;
     throw lastError||new Error('Sambungan Ianseo tidak berjaya ('+year+')');
   }
   function eventStatus(event,today){
@@ -1114,7 +1117,7 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
       const results=await Promise.allSettled([fetchYear(year)]);
       const chunks=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
       const seen=new Set(),events=[];
-      chunks.flat().filter(e=>Number(e.year)===year).forEach(e=>{const key=e.url;if(!seen.has(key)){seen.add(key);events.push(e);}});
+      chunks.flat().filter(e=>Number(e.year)===year).forEach(e=>{const key=[String(e.name||'').trim().toLowerCase(),e.start||'',e.end||''].join('|');if(!seen.has(key)){seen.add(key);events.push(e);}});
       if(!events.length){const firstFailure=results.find(r=>r.status==='rejected');throw (firstFailure?.reason||new Error('Tiada rekod kejohanan Malaysia bagi tahun '+year+' dapat dibaca daripada IANSEO'));}
       try{localStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),events}));}catch(storageError){}
       lastFetch=Date.now();display(events,false);
