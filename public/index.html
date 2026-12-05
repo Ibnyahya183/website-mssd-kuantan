@@ -475,6 +475,16 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 
 .mssd-home-ianseo .mssd-ianseo-card.upcoming{max-width:100%}
 .mssd-home-ianseo .mssd-ianseo-list{padding-bottom:4px}
+
+/* Live competitions block: placed above upcoming events; shares the existing IANSEO feed. */
+.mssd-live-section{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid rgba(25,50,80,.12)}
+.mssd-live-heading .mssd-ianseo-bell{background:#fff0f0;color:#c82127}
+.mssd-live-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:#fff0f0;color:#b51f25;font-size:10px;font-weight:950;letter-spacing:.08em}
+.mssd-live-pill span{width:7px;height:7px;border-radius:50%;background:#d3222a;box-shadow:0 0 0 3px #f8dadd}
+.mssd-live-head-pill{margin-left:auto;padding:4px 8px;border-radius:999px;background:#fff;color:#b51f25;font-size:9px;font-weight:950;letter-spacing:.08em}
+.mssd-ianseo-card.live .mssd-ianseo-target{background:#ffe9e9;color:#c82127}
+.mssd-live-section .mssd-ianseo-item a:hover{color:#c82127}
+@media(max-width:520px){.mssd-live-pill{font-size:9px;padding:4px 7px}.mssd-live-head-pill{font-size:8px}.mssd-live-section{margin-bottom:18px;padding-bottom:16px}}
 </style>
 </head>
 <body>
@@ -503,10 +513,18 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 <div class="prayer-source">Sumber: <a href="https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&amp;zone=PHG02&amp;period=today" rel="noopener" target="_blank">e-Solat JAKIM ↗</a><span id="mssd-prayer-updated"></span></div>
 </div>
 </div><h1>Precision.<br/>Performance.<br/><span style="color:var(--gold)">Pride.</span></h1><p>Portal rasmi pembangunan dan pertandingan memanah sekolah daerah Kuantan. Satu platform untuk kejohanan, pencapaian atlet dan kecemerlangan pasukan.</p><div class="actions"><a class="btn primary" href="#kejohanan">Terokai Kejohanan ↗</a><a class="btn secondary" href="#kedudukan">Lihat Kedudukan</a></div><div class="hero-foot"><div class="hero-category-summary"><strong>U11 · U14 · U17</strong>Kategori pembangunan<strong class="official-category-summary">U12 · U15 · U18</strong>Kategori MSSP / MSSM</div><div><strong>KUANTAN</strong>Pahang, Malaysia</div><div><strong>ARCHERY</strong>School sports excellence</div></div></section>
-<section class="mssd-home-ianseo" id="mssd-home-ianseo" aria-label="Kejohanan akan berlangsung daripada IANSEO">
-  <div class="mssd-ianseo-heading"><span class="mssd-ianseo-bell" aria-hidden="true">📣</span><h2>Kejohanan Akan Berlangsung</h2><span class="mssd-ianseo-source">IANSEO</span><p>Senarai kejohanan akan datang di Malaysia · sumber IANSEO</p></div>
-  <div class="mssd-ianseo-grid">
-    <article class="mssd-ianseo-card upcoming" data-event-group="upcoming"><div class="mssd-ianseo-card-head"><span class="mssd-event-icon" aria-hidden="true">▦</span>Kejohanan Akan Berlangsung</div><ul class="mssd-ianseo-list"><li class="mssd-ianseo-empty">Memuatkan maklumat IANSEO…</li></ul></article>
+<section class="mssd-home-ianseo" id="mssd-home-ianseo" aria-label="Kejohanan semasa dan akan datang daripada IANSEO">
+  <div class="mssd-live-section">
+    <div class="mssd-ianseo-heading mssd-live-heading"><span class="mssd-ianseo-bell" aria-hidden="true">🏹</span><h2>Kejohanan Sedang Berlangsung</h2><span class="mssd-live-pill"><span></span> LIVE</span><span class="mssd-ianseo-source">IANSEO</span><p>Kejohanan yang berlangsung hari ini di Malaysia · maksimum 4 kejohanan</p></div>
+    <div class="mssd-ianseo-grid">
+      <article class="mssd-ianseo-card live" data-event-group="live"><div class="mssd-ianseo-card-head"><span class="mssd-event-icon" aria-hidden="true">●</span>Kejohanan Sedang Berlangsung <span class="mssd-live-head-pill">LIVE</span></div><ul class="mssd-ianseo-list"><li class="mssd-ianseo-empty">Memuatkan kejohanan aktif daripada IANSEO…</li></ul></article>
+    </div>
+  </div>
+  <div class="mssd-upcoming-section">
+    <div class="mssd-ianseo-heading"><span class="mssd-ianseo-bell" aria-hidden="true">📣</span><h2>Kejohanan Akan Berlangsung</h2><span class="mssd-ianseo-source">IANSEO</span><p>Senarai kejohanan akan datang di Malaysia · sumber IANSEO</p></div>
+    <div class="mssd-ianseo-grid">
+      <article class="mssd-ianseo-card upcoming" data-event-group="upcoming"><div class="mssd-ianseo-card-head"><span class="mssd-event-icon" aria-hidden="true">▦</span>Kejohanan Akan Berlangsung</div><ul class="mssd-ianseo-list"><li class="mssd-ianseo-empty">Memuatkan maklumat IANSEO…</li></ul></article>
+    </div>
   </div>
   <div class="mssd-ianseo-status"><span id="mssd-ianseo-status" aria-live="polite">Menyemak senarai kejohanan IANSEO…</span><a href="https://www.ianseo.net/TourList.php?countryid=MAS&amp;timeType=local" target="_blank" rel="noopener">Buka senarai rasmi IANSEO ↗</a></div>
 </section>
