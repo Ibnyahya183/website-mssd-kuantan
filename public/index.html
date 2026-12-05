@@ -710,6 +710,57 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 #kedudukan .standings-panel .tabletop .tag{white-space:nowrap}
 #kedudukan .standings-note{color:#c6d6e4;font-size:13px;margin:12px 0 0}
 </style>
+<style id="mssd-kedudukan-phone-fit-fix">
+/* Phone-only: fit every medal column inside the screen.
+   Tablet and desktop layouts remain unchanged. */
+@media (max-width: 560px) {
+  #kedudukan .standings-panel .tablewrap {
+    overflow: hidden;
+  }
+  #kedudukan .standings-panel table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+    font-size: 10px;
+  }
+  #kedudukan .standings-panel th,
+  #kedudukan .standings-panel td {
+    padding: 10px 3px !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.35;
+  }
+  #kedudukan .standings-panel th {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  #kedudukan .standings-panel th:nth-child(1),
+  #kedudukan .standings-panel td:nth-child(1) { width: 7%; }
+  #kedudukan .standings-panel th:nth-child(2),
+  #kedudukan .standings-panel td:nth-child(2) {
+    width: 25%;
+    text-align: left;
+    padding-left: 7px !important;
+  }
+  #kedudukan .standings-panel th:nth-child(n+3),
+  #kedudukan .standings-panel td:nth-child(n+3) { width: 11.33%; }
+  #kedudukan .standings-panel .tabletop {
+    padding: 16px 14px;
+    gap: 8px;
+  }
+  #kedudukan .standings-panel .tabletop h3 {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  #kedudukan .standings-panel .tabletop .tag {
+    font-size: 8px;
+    padding: 6px 7px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+</style>
 <section class="section" id="kedudukan" style="padding-top:0"><div class="section-head"><div><div class="eyebrow">Official standings</div><h2>Kedudukan pungutan pingat</h2></div><p>Kedudukan pungutan pingat mengikut daerah. Jumlah pingat ialah emas, perak dan gangsa sahaja.</p></div>
 <div aria-label="Pilih kejohanan pungutan pingat" class="standings-tabs" role="tablist">
 <button aria-controls="panel-mssp" aria-selected="true" class="standings-tab" id="tab-mssp" onclick="showMedalStandings('mssp')" role="tab" type="button">Kejohanan Memanah MSSP 2026</button>
