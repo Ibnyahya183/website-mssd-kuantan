@@ -551,13 +551,27 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 .mssd-pelapis-calendar-dates{padding:12px 5px 9px;color:#102b49;font-size:22px;font-weight:950;line-height:1.05;letter-spacing:-.04em}
 .mssd-pelapis-calendar-dates small{display:block;margin-top:4px;font-size:16px;letter-spacing:0}
 .mssd-pelapis-calendar-foot{padding:7px 3px;background:#d51f27;color:#fff;font-size:11px;font-weight:950;line-height:1.1;border-radius:0 0 8px 8px}
+.mssd-notice-item--holiday{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:16px;min-height:190px;padding:0;border:0}
+.mssd-holiday-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.mssd-holiday-title{display:inline-block;padding:7px 15px;border-radius:999px;background:#cf2027;color:#fff;font-size:18px;font-weight:950;line-height:1.1}
+.mssd-holiday-tag{display:inline-block;padding:7px 13px;border-radius:999px;background:#ffc928;color:#102b49;font-size:13px;font-weight:950}
+.mssd-holiday-intro{margin:0 0 8px;color:#102b49;font-size:14px;font-weight:800;line-height:1.35}
+.mssd-holiday-points{display:grid;gap:6px}
+.mssd-holiday-point{display:grid;grid-template-columns:22px minmax(0,1fr);gap:7px;align-items:start;color:#182b40;font-size:13px;line-height:1.35}
+.mssd-holiday-point-icon{font-size:16px;line-height:1.15}
+.mssd-holiday-cta{display:inline-block;margin-top:9px;padding:7px 12px;border-radius:999px;background:#ffc928;color:#102b49;font-size:13px;font-weight:950;line-height:1.2}
+.mssd-holiday-emblem{width:132px;height:132px;margin:auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 35% 28%,#fff 0 18%,#d9efff 19% 48%,#a8d9f4 49% 100%);border:5px solid #fff;box-shadow:0 0 0 3px #d9e9f4,0 7px 16px rgba(16,43,73,.15);color:#123452}
+.mssd-holiday-emblem span{font-size:39px;line-height:1}
+.mssd-holiday-emblem strong{margin-top:5px;font-size:13px;line-height:1.1;font-weight:950}
+.mssd-holiday-emblem small{margin-top:3px;font-size:10px;font-weight:900;letter-spacing:.08em}
+
 .mssd-notice-empty{margin:0;color:#687789;font-size:14px;align-self:center;line-height:1.6}
 .mssd-notice-pause{align-self:center;margin:0 16px 0 0;padding:8px 12px;border:1px solid #d7e0e8;border-radius:999px;background:#f5f8fb;color:#29435d;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .mssd-notice-panel.is-paused .mssd-notice-track{animation-play-state:paused!important}
 @keyframes mssdNoticeScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media(max-width:900px){.mssd-notice-panel{grid-template-columns:185px minmax(0,1fr) auto}.mssd-notice-label{padding:18px 15px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 110px}.mssd-pelapis-calendar{width:104px}.mssd-pelapis-calendar-dates{font-size:18px}.mssd-pelapis-calendar-dates small{font-size:13px}.mssd-pelapis-calendar-foot{font-size:9px;padding:6px 2px}.mssd-pelapis-tag{font-size:14px}.mssd-pelapis-month{font-size:13px}}
-@media(max-width:700px){.mssd-notice-section{margin:28px 18px 0;max-width:none;width:auto}.mssd-notice-panel{grid-template-columns:minmax(0,1fr) auto;min-height:0}.mssd-notice-label{grid-column:1/-1;padding:13px 16px;justify-content:flex-start;border-right:0;border-bottom:1px solid #d8e1eb}.mssd-notice-icon{font-size:25px}.mssd-notice-label strong{font-size:14px}.mssd-notice-window{height:210px;padding:13px 14px}.mssd-notice-pause{margin-right:12px}.mssd-notice-item{font-size:13px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 78px;gap:8px;min-height:180px}.mssd-pelapis-calendar{width:72px}.mssd-pelapis-calendar-dates{font-size:14px;padding:8px 2px}.mssd-pelapis-calendar-dates small{font-size:10px}.mssd-pelapis-calendar-foot{font-size:7px;padding:5px 1px}.mssd-pelapis-calendar-top{height:17px}.mssd-pelapis-calendar-rings span{width:5px;height:14px;border-width:2px}.mssd-pelapis-heading{gap:6px;margin-bottom:9px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:11px;padding:6px 8px}.mssd-pelapis-point{font-size:12px;line-height:1.35;gap:7px}.mssd-pelapis-point:before{width:9px;height:9px}}
-@media(max-width:390px){.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 64px}.mssd-pelapis-calendar{width:60px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:10px}}
+@media(max-width:900px){.mssd-notice-item--holiday{grid-template-columns:minmax(0,1fr) 112px;gap:10px}.mssd-holiday-emblem{width:102px;height:102px}.mssd-holiday-emblem span{font-size:30px}.mssd-holiday-title{font-size:15px}.mssd-holiday-intro{font-size:13px}.mssd-holiday-point{font-size:12px}.mssd-holiday-cta{font-size:12px}.mssd-notice-panel{grid-template-columns:185px minmax(0,1fr) auto}.mssd-notice-label{padding:18px 15px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 110px}.mssd-pelapis-calendar{width:104px}.mssd-pelapis-calendar-dates{font-size:18px}.mssd-pelapis-calendar-dates small{font-size:13px}.mssd-pelapis-calendar-foot{font-size:9px;padding:6px 2px}.mssd-pelapis-tag{font-size:14px}.mssd-pelapis-month{font-size:13px}}
+@media(max-width:700px){.mssd-notice-item--holiday{grid-template-columns:minmax(0,1fr) 72px;gap:7px;min-height:180px}.mssd-holiday-emblem{width:68px;height:68px;border-width:3px}.mssd-holiday-emblem span{font-size:22px}.mssd-holiday-emblem strong{font-size:9px}.mssd-holiday-emblem small{font-size:7px}.mssd-holiday-heading{gap:5px;margin-bottom:7px}.mssd-holiday-title{font-size:11px;padding:6px 8px}.mssd-holiday-tag{font-size:9px;padding:6px 7px}.mssd-holiday-intro{font-size:11px;margin-bottom:6px}.mssd-holiday-points{gap:4px}.mssd-holiday-point{grid-template-columns:16px minmax(0,1fr);gap:5px;font-size:10px;line-height:1.25}.mssd-holiday-point-icon{font-size:12px}.mssd-holiday-cta{font-size:10px;padding:6px 7px;margin-top:6px}.mssd-notice-section{margin:28px 18px 0;max-width:none;width:auto}.mssd-notice-panel{grid-template-columns:minmax(0,1fr) auto;min-height:0}.mssd-notice-label{grid-column:1/-1;padding:13px 16px;justify-content:flex-start;border-right:0;border-bottom:1px solid #d8e1eb}.mssd-notice-icon{font-size:25px}.mssd-notice-label strong{font-size:14px}.mssd-notice-window{height:210px;padding:13px 14px}.mssd-notice-pause{margin-right:12px}.mssd-notice-item{font-size:13px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 78px;gap:8px;min-height:180px}.mssd-pelapis-calendar{width:72px}.mssd-pelapis-calendar-dates{font-size:14px;padding:8px 2px}.mssd-pelapis-calendar-dates small{font-size:10px}.mssd-pelapis-calendar-foot{font-size:7px;padding:5px 1px}.mssd-pelapis-calendar-top{height:17px}.mssd-pelapis-calendar-rings span{width:5px;height:14px;border-width:2px}.mssd-pelapis-heading{gap:6px;margin-bottom:9px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:11px;padding:6px 8px}.mssd-pelapis-point{font-size:12px;line-height:1.35;gap:7px}.mssd-pelapis-point:before{width:9px;height:9px}}
+@media(max-width:390px){.mssd-notice-item--holiday{grid-template-columns:minmax(0,1fr) 58px}.mssd-holiday-emblem{width:54px;height:54px}.mssd-holiday-emblem span{font-size:18px}.mssd-holiday-emblem strong{font-size:8px}.mssd-holiday-title{font-size:10px}.mssd-holiday-point{font-size:9px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 64px}.mssd-pelapis-calendar{width:60px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.mssd-notice-track{animation:none!important}.mssd-notice-window{overflow:auto}}
 </style>
 </head>
@@ -1375,6 +1389,17 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
       'Tiada sesi latihan pada 12 dan 19 Disember 2026 (Sabtu).',
       'Sebarang perubahan atau pengumuman akan dimaklumkan melalui portal rasmi MSSD.'
     ]
+  },{
+    type:'school-holiday-2026',
+    title:'SELAMAT CUTI SEKOLAH',
+    date:'DISEMBER 2026',
+    intro:'Kepada semua atlet, jurulatih, guru dan warga memanah Kuantan, selamat menikmati cuti persekolahan!',
+    points:[
+      {icon:'❤️',text:'Luangkan masa berkualiti bersama keluarga tersayang.'},
+      {icon:'🚗',text:'Kepada yang pulang ke kampung, semoga perjalanan selamat pergi dan kembali.'},
+      {icon:'🎯',text:'Jangan lupa teruskan latihan dan kekalkan disiplin.'}
+    ],
+    highlight:'Siapkan diri sebaiknya untuk Kejohanan MSSD Kuantan 2027!'
   }];
 
   function makeItem(item){
@@ -1406,6 +1431,31 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
       article.append(content,calendar);
       return article;
     }
+    if(item.type==='school-holiday-2026'){
+      article.className='mssd-notice-item mssd-notice-item--holiday';
+      const content=document.createElement('div');
+      const heading=document.createElement('div'); heading.className='mssd-holiday-heading';
+      const title=document.createElement('span'); title.className='mssd-holiday-title'; title.textContent=item.title;
+      const date=document.createElement('span'); date.className='mssd-holiday-tag'; date.textContent=item.date;
+      heading.append(title,date);
+      const intro=document.createElement('p'); intro.className='mssd-holiday-intro'; intro.textContent=item.intro;
+      const points=document.createElement('div'); points.className='mssd-holiday-points';
+      (item.points||[]).forEach(entry=>{
+        const point=document.createElement('div'); point.className='mssd-holiday-point';
+        const icon=document.createElement('span'); icon.className='mssd-holiday-point-icon'; icon.textContent=entry.icon;
+        const copy=document.createElement('span'); copy.textContent=entry.text;
+        point.append(icon,copy); points.append(point);
+      });
+      const highlight=document.createElement('div'); highlight.className='mssd-holiday-cta'; highlight.textContent=item.highlight;
+      content.append(heading,intro,points,highlight);
+      const emblem=document.createElement('div'); emblem.className='mssd-holiday-emblem'; emblem.setAttribute('role','img'); emblem.setAttribute('aria-label','Persediaan Kejohanan MSSD Kuantan 2027');
+      const symbol=document.createElement('span'); symbol.textContent='🏹';
+      const label=document.createElement('strong'); label.textContent='MSSD KUANTAN';
+      const year=document.createElement('small'); year.textContent='2027';
+      emblem.append(symbol,label,year);
+      article.append(content,emblem);
+      return article;
+    }
     article.className='mssd-notice-item';
     const meta=document.createElement('div'); meta.className='mssd-notice-meta';
     const date=document.createElement('span'); date.className='mssd-notice-date'; date.textContent=item.date||'';
@@ -1420,7 +1470,7 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
     if(notices.length>1){
       const clone=list.cloneNode(true); clone.removeAttribute('id'); clone.setAttribute('aria-hidden','true');
       track.append(clone);
-      track.style.animation=`mssdNoticeScroll ${Math.max(24,notices.length*9)}s linear infinite`;
+      track.style.animation=`mssdNoticeScroll ${Math.max(32,notices.length*14)}s linear infinite`;
     } else {pauseBtn.hidden=true;}
   } else {pauseBtn.hidden=true;}
 
