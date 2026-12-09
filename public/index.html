@@ -521,12 +521,12 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 
 <style id="mssd-official-notice-box">
 .mssd-notice-section{position:relative;z-index:5;margin:38px max(5vw,24px) 0;max-width:none;width:auto;box-sizing:border-box}
-.mssd-notice-panel{display:grid;grid-template-columns:230px minmax(0,1fr) auto;align-items:stretch;gap:0;min-height:150px;background:#fff;border:1px solid #dbe3eb;border-radius:16px;box-shadow:0 14px 36px rgba(9,29,52,.12);overflow:hidden}
-.mssd-notice-label{display:flex;align-items:center;gap:14px;padding:22px 25px;background:linear-gradient(135deg,#082b50,#0b416f);color:#fff}
-.mssd-notice-icon{font-size:34px;line-height:1}
-.mssd-notice-label strong{display:block;font-size:17px;letter-spacing:.04em}
+.mssd-notice-panel{display:grid;grid-template-columns:230px minmax(0,1fr) auto;align-items:stretch;gap:0;min-height:226px;background:#fff;border:2px solid #dbe3eb;border-radius:20px;box-shadow:0 14px 36px rgba(9,29,52,.16);overflow:hidden}
+.mssd-notice-label{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 25px;background:linear-gradient(135deg,#082b50,#0b416f);color:#fff;border-right:1px solid #d8e1eb}
+.mssd-notice-icon{font-size:42px;line-height:1}
+.mssd-notice-label strong{display:block;font-size:20px;letter-spacing:.035em}
 .mssd-notice-label small{display:block;margin-top:5px;color:#c8d7e7;font-size:10px;letter-spacing:.12em}
-.mssd-notice-window{height:150px;min-width:0;overflow:hidden;padding:17px 24px;outline-offset:-4px;position:relative}
+.mssd-notice-window{height:222px;min-width:0;overflow:hidden;padding:15px 20px;outline-offset:-4px;position:relative;background:#fff}
 .mssd-notice-track{display:flex;flex-direction:column;gap:0;will-change:transform}
 .mssd-notice-list{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
 .mssd-notice-item{padding:0 0 12px;border-bottom:1px solid #e8edf2;color:#26384b;font-size:14px;line-height:1.55}
@@ -536,11 +536,28 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 .mssd-notice-title{font-weight:800;color:#102b49}
 .mssd-notice-item p{margin:0;color:#536274}
 .mssd-notice-item a{display:inline-block;margin-top:5px;color:#15558a;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.mssd-notice-item--pelapis{display:grid;grid-template-columns:minmax(0,1fr) 142px;align-items:center;gap:14px;padding:0;border:0;min-height:190px}
+.mssd-pelapis-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.mssd-pelapis-tag{display:inline-block;padding:7px 14px;border-radius:999px;background:#cf2027;color:#fff;font-size:16px;font-weight:900;line-height:1.15}
+.mssd-pelapis-month{display:inline-block;padding:7px 14px;border-radius:999px;background:#ffc928;color:#102b49;font-size:15px;font-weight:900;line-height:1.15}
+.mssd-pelapis-points{display:grid;gap:8px}
+.mssd-pelapis-point{display:grid;grid-template-columns:13px minmax(0,1fr);gap:9px;align-items:start;color:#182b40;font-size:14px;line-height:1.42}
+.mssd-pelapis-point:before{content:"";width:11px;height:11px;margin-top:4px;border-radius:3px;background:#f6c51e;box-shadow:0 0 0 1px #e8b300}
+.mssd-pelapis-point strong{font-weight:900}
+.mssd-pelapis-calendar{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;width:132px;max-width:100%;margin:auto;border:3px solid #e4a900;border-radius:13px;background:#fff;box-shadow:0 6px 12px rgba(16,43,73,.16);overflow:visible;text-align:center}
+.mssd-pelapis-calendar-top{height:25px;background:#d51f27;border-radius:9px 9px 0 0;border-bottom:3px solid #e4a900}
+.mssd-pelapis-calendar-rings{position:absolute;top:-10px;left:0;right:0;display:flex;justify-content:space-evenly;z-index:1}
+.mssd-pelapis-calendar-rings span{width:8px;height:20px;border:3px solid #19334d;border-radius:8px;background:#dce5ed}
+.mssd-pelapis-calendar-dates{padding:12px 5px 9px;color:#102b49;font-size:22px;font-weight:950;line-height:1.05;letter-spacing:-.04em}
+.mssd-pelapis-calendar-dates small{display:block;margin-top:4px;font-size:16px;letter-spacing:0}
+.mssd-pelapis-calendar-foot{padding:7px 3px;background:#d51f27;color:#fff;font-size:11px;font-weight:950;line-height:1.1;border-radius:0 0 8px 8px}
 .mssd-notice-empty{margin:0;color:#687789;font-size:14px;align-self:center;line-height:1.6}
 .mssd-notice-pause{align-self:center;margin:0 16px 0 0;padding:8px 12px;border:1px solid #d7e0e8;border-radius:999px;background:#f5f8fb;color:#29435d;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .mssd-notice-panel.is-paused .mssd-notice-track{animation-play-state:paused!important}
 @keyframes mssdNoticeScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media(max-width:700px){.mssd-notice-section{margin:28px 18px 0;max-width:none;width:auto}.mssd-notice-panel{grid-template-columns:minmax(0,1fr) auto;min-height:0}.mssd-notice-label{grid-column:1/-1;padding:13px 16px}.mssd-notice-icon{font-size:25px}.mssd-notice-label strong{font-size:14px}.mssd-notice-window{height:142px;padding:14px 16px}.mssd-notice-pause{margin-right:12px}.mssd-notice-item{font-size:13px}}
+@media(max-width:900px){.mssd-notice-panel{grid-template-columns:185px minmax(0,1fr) auto}.mssd-notice-label{padding:18px 15px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 110px}.mssd-pelapis-calendar{width:104px}.mssd-pelapis-calendar-dates{font-size:18px}.mssd-pelapis-calendar-dates small{font-size:13px}.mssd-pelapis-calendar-foot{font-size:9px;padding:6px 2px}.mssd-pelapis-tag{font-size:14px}.mssd-pelapis-month{font-size:13px}}
+@media(max-width:700px){.mssd-notice-section{margin:28px 18px 0;max-width:none;width:auto}.mssd-notice-panel{grid-template-columns:minmax(0,1fr) auto;min-height:0}.mssd-notice-label{grid-column:1/-1;padding:13px 16px;justify-content:flex-start;border-right:0;border-bottom:1px solid #d8e1eb}.mssd-notice-icon{font-size:25px}.mssd-notice-label strong{font-size:14px}.mssd-notice-window{height:210px;padding:13px 14px}.mssd-notice-pause{margin-right:12px}.mssd-notice-item{font-size:13px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 78px;gap:8px;min-height:180px}.mssd-pelapis-calendar{width:72px}.mssd-pelapis-calendar-dates{font-size:14px;padding:8px 2px}.mssd-pelapis-calendar-dates small{font-size:10px}.mssd-pelapis-calendar-foot{font-size:7px;padding:5px 1px}.mssd-pelapis-calendar-top{height:17px}.mssd-pelapis-calendar-rings span{width:5px;height:14px;border-width:2px}.mssd-pelapis-heading{gap:6px;margin-bottom:9px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:11px;padding:6px 8px}.mssd-pelapis-point{font-size:12px;line-height:1.35;gap:7px}.mssd-pelapis-point:before{width:9px;height:9px}}
+@media(max-width:390px){.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 64px}.mssd-pelapis-calendar{width:60px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.mssd-notice-track{animation:none!important}.mssd-notice-window{overflow:auto}}
 </style>
 </head>
@@ -1348,12 +1365,48 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
   const list=document.getElementById('mssd-notice-list');
   if(!panel||!windowEl||!track||!pauseBtn||!list) return;
 
-  // Tambah makluman baharu di sini. Susun makluman paling terkini dahulu.
-  // Setiap item: {date:'09 DIS 2026', title:'Tajuk makluman', text:'Kandungan makluman', url:'https://...'}
-  const notices=[];
+  // Makluman terkini dipaparkan dahulu. Tambah item baharu di bahagian atas senarai ini.
+  const notices=[{
+    type:'pelapis-december-2026',
+    title:'PROGRAM PELAPIS KUANTAN',
+    date:'DISEMBER 2026',
+    points:[
+      'Aktiviti Program PELAPIS Kuantan bagi bulan Disember 2026 adalah ditangguhkan berikutan cuti persekolahan.',
+      'Tiada sesi latihan pada 12 dan 19 Disember 2026 (Sabtu).',
+      'Sebarang perubahan atau pengumuman akan dimaklumkan melalui portal rasmi MSSD.'
+    ]
+  }];
 
   function makeItem(item){
-    const article=document.createElement('article'); article.className='mssd-notice-item';
+    const article=document.createElement('article');
+    if(item.type==='pelapis-december-2026'){
+      article.className='mssd-notice-item mssd-notice-item--pelapis';
+      const content=document.createElement('div');
+      const heading=document.createElement('div'); heading.className='mssd-pelapis-heading';
+      const title=document.createElement('span'); title.className='mssd-pelapis-tag'; title.textContent=item.title;
+      const month=document.createElement('span'); month.className='mssd-pelapis-month'; month.textContent=item.date;
+      heading.append(title,month);
+      const points=document.createElement('div'); points.className='mssd-pelapis-points';
+      (item.points||[]).forEach((text,index)=>{
+        const point=document.createElement('div'); point.className='mssd-pelapis-point';
+        if(index===1){
+          const strong=document.createElement('strong'); strong.textContent=text; point.append(strong);
+        } else point.append(document.createTextNode(text));
+        points.append(point);
+      });
+      content.append(heading,points);
+      const calendar=document.createElement('div'); calendar.className='mssd-pelapis-calendar'; calendar.setAttribute('role','img'); calendar.setAttribute('aria-label','12 dan 19 Disember 2026 — Cuti Persekolahan');
+      const calTop=document.createElement('div'); calTop.className='mssd-pelapis-calendar-top';
+      const rings=document.createElement('div'); rings.className='mssd-pelapis-calendar-rings';
+      for(let i=0;i<4;i++){const ring=document.createElement('span');rings.append(ring);}
+      const dates=document.createElement('div'); dates.className='mssd-pelapis-calendar-dates'; dates.append(document.createTextNode('12 & 19'));
+      const monthText=document.createElement('small'); monthText.textContent='DIS 2026'; dates.append(monthText);
+      const foot=document.createElement('div'); foot.className='mssd-pelapis-calendar-foot'; foot.textContent='CUTI PERSEKOLAHAN';
+      calendar.append(calTop,rings,dates,foot);
+      article.append(content,calendar);
+      return article;
+    }
+    article.className='mssd-notice-item';
     const meta=document.createElement('div'); meta.className='mssd-notice-meta';
     const date=document.createElement('span'); date.className='mssd-notice-date'; date.textContent=item.date||'';
     const title=document.createElement('span'); title.className='mssd-notice-title'; title.textContent=item.title||'Makluman';
