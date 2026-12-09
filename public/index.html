@@ -521,12 +521,12 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 
 <style id="mssd-official-notice-box">
 .mssd-notice-section{position:relative;z-index:5;margin:38px max(5vw,24px) 0;max-width:none;width:auto;box-sizing:border-box}
-.mssd-notice-panel{display:grid;grid-template-columns:230px minmax(0,1fr) auto;align-items:stretch;gap:0;min-height:226px;background:#fff;border:2px solid #dbe3eb;border-radius:20px;box-shadow:0 14px 36px rgba(9,29,52,.16);overflow:hidden}
+.mssd-notice-panel{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:stretch;gap:0;min-height:306px;background:#fff;border:2px solid #dbe3eb;border-radius:20px;box-shadow:0 14px 36px rgba(9,29,52,.16);overflow:hidden}
 .mssd-notice-label{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 25px;background:linear-gradient(135deg,#082b50,#0b416f);color:#fff;border-right:1px solid #d8e1eb}
 .mssd-notice-icon{font-size:42px;line-height:1}
 .mssd-notice-label strong{display:block;font-size:20px;letter-spacing:.035em}
 .mssd-notice-label small{display:block;margin-top:5px;color:#c8d7e7;font-size:10px;letter-spacing:.12em}
-.mssd-notice-window{height:222px;min-width:0;overflow:hidden;padding:15px 20px;outline-offset:-4px;position:relative;background:#fff}
+.mssd-notice-window{height:302px;min-width:0;overflow:hidden;padding:15px 20px;outline-offset:-4px;position:relative;background:#fff}
 .mssd-notice-track{display:flex;flex-direction:column;gap:0;will-change:transform}
 .mssd-notice-list{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
 .mssd-notice-item{padding:0 0 12px;border-bottom:1px solid #e8edf2;color:#26384b;font-size:14px;line-height:1.55}
@@ -566,11 +566,9 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 .mssd-holiday-emblem small{margin-top:3px;font-size:10px;font-weight:900;letter-spacing:.08em}
 
 .mssd-notice-empty{margin:0;color:#687789;font-size:14px;align-self:center;line-height:1.6}
-.mssd-notice-pause{align-self:center;margin:0 16px 0 0;padding:8px 12px;border:1px solid #d7e0e8;border-radius:999px;background:#f5f8fb;color:#29435d;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
-.mssd-notice-panel.is-paused .mssd-notice-track{animation-play-state:paused!important}
 @keyframes mssdNoticeScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media(max-width:900px){.mssd-notice-item--holiday{grid-template-columns:minmax(0,1fr) 112px;gap:10px}.mssd-holiday-emblem{width:102px;height:102px}.mssd-holiday-emblem span{font-size:30px}.mssd-holiday-title{font-size:15px}.mssd-holiday-intro{font-size:13px}.mssd-holiday-point{font-size:12px}.mssd-holiday-cta{font-size:12px}.mssd-notice-panel{grid-template-columns:185px minmax(0,1fr) auto}.mssd-notice-label{padding:18px 15px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 110px}.mssd-pelapis-calendar{width:104px}.mssd-pelapis-calendar-dates{font-size:18px}.mssd-pelapis-calendar-dates small{font-size:13px}.mssd-pelapis-calendar-foot{font-size:9px;padding:6px 2px}.mssd-pelapis-tag{font-size:14px}.mssd-pelapis-month{font-size:13px}}
-@media(max-width:700px){.mssd-notice-item--holiday{grid-template-columns:minmax(0,1fr) 72px;gap:7px;min-height:180px}.mssd-holiday-emblem{width:68px;height:68px;border-width:3px}.mssd-holiday-emblem span{font-size:22px}.mssd-holiday-emblem strong{font-size:9px}.mssd-holiday-emblem small{font-size:7px}.mssd-holiday-heading{gap:5px;margin-bottom:7px}.mssd-holiday-title{font-size:11px;padding:6px 8px}.mssd-holiday-tag{font-size:9px;padding:6px 7px}.mssd-holiday-intro{font-size:11px;margin-bottom:6px}.mssd-holiday-points{gap:4px}.mssd-holiday-point{grid-template-columns:16px minmax(0,1fr);gap:5px;font-size:10px;line-height:1.25}.mssd-holiday-point-icon{font-size:12px}.mssd-holiday-cta{font-size:10px;padding:6px 7px;margin-top:6px}.mssd-notice-section{margin:28px 18px 0;max-width:none;width:auto}.mssd-notice-panel{grid-template-columns:minmax(0,1fr) auto;min-height:0}.mssd-notice-label{grid-column:1/-1;padding:13px 16px;justify-content:flex-start;border-right:0;border-bottom:1px solid #d8e1eb}.mssd-notice-icon{font-size:25px}.mssd-notice-label strong{font-size:14px}.mssd-notice-window{height:210px;padding:13px 14px}.mssd-notice-pause{margin-right:12px}.mssd-notice-item{font-size:13px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 78px;gap:8px;min-height:180px}.mssd-pelapis-calendar{width:72px}.mssd-pelapis-calendar-dates{font-size:14px;padding:8px 2px}.mssd-pelapis-calendar-dates small{font-size:10px}.mssd-pelapis-calendar-foot{font-size:7px;padding:5px 1px}.mssd-pelapis-calendar-top{height:17px}.mssd-pelapis-calendar-rings span{width:5px;height:14px;border-width:2px}.mssd-pelapis-heading{gap:6px;margin-bottom:9px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:11px;padding:6px 8px}.mssd-pelapis-point{font-size:12px;line-height:1.35;gap:7px}.mssd-pelapis-point:before{width:9px;height:9px}}
+@media(max-width:900px){.mssd-notice-item--holiday{grid-template-columns:minmax(0,1fr) 112px;gap:10px}.mssd-holiday-emblem{width:102px;height:102px}.mssd-holiday-emblem span{font-size:30px}.mssd-holiday-title{font-size:15px}.mssd-holiday-intro{font-size:13px}.mssd-holiday-point{font-size:12px}.mssd-holiday-cta{font-size:12px}.mssd-notice-panel{grid-template-columns:185px minmax(0,1fr)}.mssd-notice-label{padding:18px 15px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 110px}.mssd-pelapis-calendar{width:104px}.mssd-pelapis-calendar-dates{font-size:18px}.mssd-pelapis-calendar-dates small{font-size:13px}.mssd-pelapis-calendar-foot{font-size:9px;padding:6px 2px}.mssd-pelapis-tag{font-size:14px}.mssd-pelapis-month{font-size:13px}}
+@media(max-width:700px){.mssd-notice-item--holiday{grid-template-columns:minmax(0,1fr) 72px;gap:7px;min-height:180px}.mssd-holiday-emblem{width:68px;height:68px;border-width:3px}.mssd-holiday-emblem span{font-size:22px}.mssd-holiday-emblem strong{font-size:9px}.mssd-holiday-emblem small{font-size:7px}.mssd-holiday-heading{gap:5px;margin-bottom:7px}.mssd-holiday-title{font-size:11px;padding:6px 8px}.mssd-holiday-tag{font-size:9px;padding:6px 7px}.mssd-holiday-intro{font-size:11px;margin-bottom:6px}.mssd-holiday-points{gap:4px}.mssd-holiday-point{grid-template-columns:16px minmax(0,1fr);gap:5px;font-size:10px;line-height:1.25}.mssd-holiday-point-icon{font-size:12px}.mssd-holiday-cta{font-size:10px;padding:6px 7px;margin-top:6px}.mssd-notice-section{margin:28px 18px 0;max-width:none;width:auto}.mssd-notice-panel{grid-template-columns:minmax(0,1fr);min-height:0}.mssd-notice-label{grid-column:1/-1;padding:13px 16px;justify-content:flex-start;border-right:0;border-bottom:1px solid #d8e1eb}.mssd-notice-icon{font-size:25px}.mssd-notice-label strong{font-size:14px}.mssd-notice-window{height:270px;padding:13px 14px}.mssd-notice-item{font-size:13px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 78px;gap:8px;min-height:180px}.mssd-pelapis-calendar{width:72px}.mssd-pelapis-calendar-dates{font-size:14px;padding:8px 2px}.mssd-pelapis-calendar-dates small{font-size:10px}.mssd-pelapis-calendar-foot{font-size:7px;padding:5px 1px}.mssd-pelapis-calendar-top{height:17px}.mssd-pelapis-calendar-rings span{width:5px;height:14px;border-width:2px}.mssd-pelapis-heading{gap:6px;margin-bottom:9px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:11px;padding:6px 8px}.mssd-pelapis-point{font-size:12px;line-height:1.35;gap:7px}.mssd-pelapis-point:before{width:9px;height:9px}}
 @media(max-width:390px){.mssd-notice-item--holiday{grid-template-columns:minmax(0,1fr) 58px}.mssd-holiday-emblem{width:54px;height:54px}.mssd-holiday-emblem span{font-size:18px}.mssd-holiday-emblem strong{font-size:8px}.mssd-holiday-title{font-size:10px}.mssd-holiday-point{font-size:9px}.mssd-notice-item--pelapis{grid-template-columns:minmax(0,1fr) 64px}.mssd-pelapis-calendar{width:60px}.mssd-pelapis-tag,.mssd-pelapis-month{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.mssd-notice-track{animation:none!important}.mssd-notice-window{overflow:auto}}
 </style>
@@ -604,10 +602,9 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 <section class="mssd-notice-section" aria-label="Makluman rasmi MSSD Kuantan">
   <div class="mssd-notice-panel">
     <div class="mssd-notice-label"><span class="mssd-notice-icon" aria-hidden="true">📣</span><div><strong>MAKLUMAN</strong><small>RASMI MSSD KUANTAN</small></div></div>
-    <div class="mssd-notice-window" id="mssd-notice-window" tabindex="0" aria-label="Senarai makluman. Fokus atau sentuh untuk menjeda pergerakan.">
+    <div class="mssd-notice-window" id="mssd-notice-window" tabindex="0" aria-label="Senarai makluman rasmi yang bergerak secara automatik.">
       <div class="mssd-notice-track" id="mssd-notice-track"><div class="mssd-notice-list" id="mssd-notice-list"><p class="mssd-notice-empty">Tiada makluman baharu buat masa ini.</p></div></div>
     </div>
-    <button class="mssd-notice-pause" id="mssd-notice-pause" type="button" aria-pressed="false">Jeda</button>
   </div>
 </section>
 </section>
@@ -1375,9 +1372,8 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
   const panel=document.querySelector('.mssd-notice-panel');
   const windowEl=document.getElementById('mssd-notice-window');
   const track=document.getElementById('mssd-notice-track');
-  const pauseBtn=document.getElementById('mssd-notice-pause');
   const list=document.getElementById('mssd-notice-list');
-  if(!panel||!windowEl||!track||!pauseBtn||!list) return;
+  if(!panel||!windowEl||!track||!list) return;
 
   // Makluman terkini dipaparkan dahulu. Tambah item baharu di bahagian atas senarai ini.
   const notices=[{
@@ -1471,21 +1467,8 @@ const msspParticipants=[{"category": "U11", "name": "AHMAD ZEEQRY KHAN BIN ZAMIR
       const clone=list.cloneNode(true); clone.removeAttribute('id'); clone.setAttribute('aria-hidden','true');
       track.append(clone);
       track.style.animation=`mssdNoticeScroll ${Math.max(32,notices.length*14)}s linear infinite`;
-    } else {pauseBtn.hidden=true;}
-  } else {pauseBtn.hidden=true;}
-
-  function togglePause(force){
-    const paused=typeof force==='boolean'?force:!panel.classList.contains('is-paused');
-    panel.classList.toggle('is-paused',paused);
-    pauseBtn.setAttribute('aria-pressed',String(paused));
-    pauseBtn.textContent=paused?'Sambung':'Jeda';
+    }
   }
-  pauseBtn.addEventListener('click',()=>togglePause());
-  windowEl.addEventListener('mouseenter',()=>togglePause(true));
-  windowEl.addEventListener('mouseleave',()=>togglePause(false));
-  windowEl.addEventListener('focusin',()=>togglePause(true));
-  windowEl.addEventListener('focusout',()=>togglePause(false));
-  windowEl.addEventListener('touchstart',()=>togglePause(true),{passive:true});
 })();
 </script>
 </body></html>
