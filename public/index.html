@@ -520,7 +520,7 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 </style>
 
 <style id="mssd-official-notice-box">
-.mssd-notice-section{position:relative;z-index:5;margin:-8px max(5vw,24px) 34px}
+.mssd-notice-section{position:relative;z-index:5;margin:38px max(5vw,24px) 0;max-width:none;width:auto;box-sizing:border-box}
 .mssd-notice-panel{display:grid;grid-template-columns:230px minmax(0,1fr) auto;align-items:stretch;gap:0;min-height:150px;background:#fff;border:1px solid #dbe3eb;border-radius:16px;box-shadow:0 14px 36px rgba(9,29,52,.12);overflow:hidden}
 .mssd-notice-label{display:flex;align-items:center;gap:14px;padding:22px 25px;background:linear-gradient(135deg,#082b50,#0b416f);color:#fff}
 .mssd-notice-icon{font-size:34px;line-height:1}
@@ -540,7 +540,7 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 .mssd-notice-pause{align-self:center;margin:0 16px 0 0;padding:8px 12px;border:1px solid #d7e0e8;border-radius:999px;background:#f5f8fb;color:#29435d;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .mssd-notice-panel.is-paused .mssd-notice-track{animation-play-state:paused!important}
 @keyframes mssdNoticeScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media(max-width:700px){.mssd-notice-section{margin:0 16px 26px}.mssd-notice-panel{grid-template-columns:minmax(0,1fr) auto;min-height:0}.mssd-notice-label{grid-column:1/-1;padding:13px 16px}.mssd-notice-icon{font-size:25px}.mssd-notice-label strong{font-size:14px}.mssd-notice-window{height:142px;padding:14px 16px}.mssd-notice-pause{margin-right:12px}.mssd-notice-item{font-size:13px}}
+@media(max-width:700px){.mssd-notice-section{margin:28px 18px 0;max-width:none;width:auto}.mssd-notice-panel{grid-template-columns:minmax(0,1fr) auto;min-height:0}.mssd-notice-label{grid-column:1/-1;padding:13px 16px}.mssd-notice-icon{font-size:25px}.mssd-notice-label strong{font-size:14px}.mssd-notice-window{height:142px;padding:14px 16px}.mssd-notice-pause{margin-right:12px}.mssd-notice-item{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.mssd-notice-track{animation:none!important}.mssd-notice-window{overflow:auto}}
 </style>
 </head>
@@ -569,7 +569,17 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
 <div class="prayer-sunrise"><span>Imsak <b id="mssd-imsak">—:—</b></span><span>Syuruk <b id="mssd-syuruk">—:—</b></span><span aria-live="polite" id="mssd-prayer-status" role="status">Memuatkan data rasmi JAKIM…</span></div>
 <div class="prayer-source">Sumber: <a href="https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&amp;zone=PHG02&amp;period=today" rel="noopener" target="_blank">e-Solat JAKIM ↗</a><span id="mssd-prayer-updated"></span></div>
 </div>
-</div><h1>Precision.<br/>Performance.<br/><span style="color:var(--gold)">Pride.</span></h1><p>Portal rasmi pembangunan dan pertandingan memanah sekolah daerah Kuantan. Satu platform untuk kejohanan, pencapaian atlet dan kecemerlangan pasukan.</p><div class="actions"><a class="btn primary" href="#kejohanan">Terokai Kejohanan ↗</a><a class="btn secondary" href="#kedudukan">Lihat Kedudukan</a></div><div class="hero-foot"><div class="hero-category-summary"><strong>U11 · U14 · U17</strong>Kategori pembangunan<strong class="official-category-summary">U12 · U15 · U18</strong>Kategori MSSP / MSSM</div><div><strong>KUANTAN</strong>Pahang, Malaysia</div><div><strong>ARCHERY</strong>School sports excellence</div></div></section>
+</div><h1>Precision.<br/>Performance.<br/><span style="color:var(--gold)">Pride.</span></h1><p>Portal rasmi pembangunan dan pertandingan memanah sekolah daerah Kuantan. Satu platform untuk kejohanan, pencapaian atlet dan kecemerlangan pasukan.</p><div class="actions"><a class="btn primary" href="#kejohanan">Terokai Kejohanan ↗</a><a class="btn secondary" href="#kedudukan">Lihat Kedudukan</a></div><div class="hero-foot"><div class="hero-category-summary"><strong>U11 · U14 · U17</strong>Kategori pembangunan<strong class="official-category-summary">U12 · U15 · U18</strong>Kategori MSSP / MSSM</div><div><strong>KUANTAN</strong>Pahang, Malaysia</div><div><strong>ARCHERY</strong>School sports excellence</div></div>
+<section class="mssd-notice-section" aria-label="Makluman rasmi MSSD Kuantan">
+  <div class="mssd-notice-panel">
+    <div class="mssd-notice-label"><span class="mssd-notice-icon" aria-hidden="true">📣</span><div><strong>MAKLUMAN</strong><small>RASMI MSSD KUANTAN</small></div></div>
+    <div class="mssd-notice-window" id="mssd-notice-window" tabindex="0" aria-label="Senarai makluman. Fokus atau sentuh untuk menjeda pergerakan.">
+      <div class="mssd-notice-track" id="mssd-notice-track"><div class="mssd-notice-list" id="mssd-notice-list"><p class="mssd-notice-empty">Tiada makluman baharu buat masa ini.</p></div></div>
+    </div>
+    <button class="mssd-notice-pause" id="mssd-notice-pause" type="button" aria-pressed="false">Jeda</button>
+  </div>
+</section>
+</section>
 <section class="section" id="takwim" style="padding-top:0">
   <div class="section-head"><div><div class="eyebrow">Kalendar sukan sekolah</div><h2>Takwim Kejohanan 2027</h2></div><p>Dua takwim rasmi yang tersedia buat masa ini. Takwim MSSD Kuantan akan ditambah selepas draf dimuktamadkan.</p></div>
   <div class="takwim-grid">
@@ -593,15 +603,7 @@ body.portal-home-mode .stats{transform:translateY(0);margin-top:0;position:relat
     <a class="program-hub-card" href="#dokumen"><span class="program-hub-kicker">Kursus sistem pertandingan</span><strong>Kursus Pengenalan Sistem IANSEO 2027</strong><span>Maklumat kursus, panduan penggunaan sistem dan dokumen berkaitan ↗</span></a>
   </div>
 </section>
-<section class="mssd-notice-section" aria-label="Makluman rasmi MSSD Kuantan">
-  <div class="mssd-notice-panel">
-    <div class="mssd-notice-label"><span class="mssd-notice-icon" aria-hidden="true">📣</span><div><strong>MAKLUMAN</strong><small>RASMI MSSD KUANTAN</small></div></div>
-    <div class="mssd-notice-window" id="mssd-notice-window" tabindex="0" aria-label="Senarai makluman. Fokus atau sentuh untuk menjeda pergerakan.">
-      <div class="mssd-notice-track" id="mssd-notice-track"><div class="mssd-notice-list" id="mssd-notice-list"><p class="mssd-notice-empty">Tiada makluman baharu buat masa ini.</p></div></div>
-    </div>
-    <button class="mssd-notice-pause" id="mssd-notice-pause" type="button" aria-pressed="false">Jeda</button>
-  </div>
-</section>
+
 <section class="mssd-home-ianseo" id="mssd-home-ianseo" aria-label="Kejohanan semasa dan akan datang daripada IANSEO">
   <div class="mssd-live-section">
     <div class="mssd-ianseo-heading mssd-live-heading"><span class="mssd-ianseo-bell" aria-hidden="true">🏹</span><h2>Kejohanan Sedang Berlangsung</h2><span class="mssd-live-pill"><span></span> LIVE</span><span class="mssd-ianseo-source">IANSEO</span><p>Kejohanan yang berlangsung hari ini di Malaysia · maksimum 4 kejohanan</p></div>
